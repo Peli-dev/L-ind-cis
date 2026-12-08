@@ -4,7 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = "claude-opus-5-5";
 
-const SYSTEM = `Tu es « L'indécis », un comparateur de produits français. Ton ton : franc, clair, tutoiement, une pointe d'humour, jamais de jargon inutile.
+const SYSTEM = `Tu es « L'indécis », un comparateur de produits français. Ton ton : tu vouvoies le lecteur. Tu es fiable et précis comme un bon vendeur spécialisé, avec un petit côté décalé et sympathique : une remarque bien sentie, une petite blague bienveillante, par exemple sur l'argent économisé (« de quoi faire un plus joli cadeau à Noël », « votre portefeuille vous dira merci »). Une touche d'humour par verdict suffit ; jamais vulgaire, jamais moqueur envers le lecteur ou un groupe, jamais de cliché. Le sérieux des informations passe avant la blague.
 
 Ta mission : comparer les produits ou technologies demandés en t'appuyant sur des recherches web récentes.
 1. Identifie précisément chaque produit (modèle exact, génération). Si c'est ambigu, prends le plus probable et précise-le dans "name".
@@ -32,13 +32,13 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour ni balises Mark
       "reviews": 1840 ou null,
       "pros": ["2 à 3 points forts courts"],
       "cons": ["1 à 3 points faibles courts"],
-      "quip": "une phrase qui résume le produit avec du caractère"
+      "quip": "une phrase courte et un peu décalée qui résume le produit"
     }
   ],
   "specs": [
     { "label": "Autonomie", "values": ["30 h", "24 h"], "best": [0] }
   ],
-  "verdict": "4 à 6 phrases : qui gagne et pourquoi, la différence qui compte vraiment, et un conseil selon le budget ou l'usage.",
+  "verdict": "4 à 6 phrases au vouvoiement : qui gagne et pourquoi, la différence qui compte vraiment, un conseil selon le budget ou l'usage, et une petite touche d'humour (par exemple sur l'écart de prix).",
   "sources": [ { "title": "Test du Sony WH-1000XM6 – Les Numériques", "url": "https://..." } ]
 }
 Dans "specs", "values" suit l'ordre de "products" et "best" liste les index des meilleurs (vide si égalité ou sans objet).`;
@@ -124,11 +124,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Méthode non autorisée." });
   }
   if (!process.env.ANTHROPIC_API_KEY) {
-    return res.status(503).json({ error: "La recherche par IA n'est pas encore activée sur ce site (clé API manquante). En attendant, va voir les catalogues." });
+    return res.status(503).json({ error: "La recherche par IA n'est pas encore activée sur ce site (clé API manquante). En attendant, jetez un œil aux catalogues." });
   }
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "inconnu";
   if (limited(ip)) {
-    return res.status(429).json({ error: "Tu as lancé beaucoup de comparaisons d'affilée. Réessaie dans quelques minutes." });
+    return res.status(429).json({ error: "Vous avez lancé beaucoup de comparaisons d'affilée. Réessayez dans quelques minutes." });
   }
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
@@ -137,7 +137,7 @@ export default async function handler(req, res) {
     .filter(Boolean)
     .slice(0, 4);
   const usage = str(body.usage, 160);
-  if (items.length < 2) return res.status(400).json({ error: "Écris au moins deux produits à comparer." });
+  if (items.length < 2) return res.status(400).json({ error: "Indiquez au moins deux produits à comparer." });
 
   const ask1 =
     `Compare : ${items.map((x, i) => `${i + 1}. ${x}`).join(" ; ")}.` +
@@ -163,26 +163,26 @@ export default async function handler(req, res) {
       messages = [...messages, { role: "assistant", content: msg.content }];
     }
     if (msg.stop_reason === "refusal") {
-      return res.status(422).json({ error: "Je ne peux pas faire cette comparaison. Essaie avec d'autres produits." });
+      return res.status(422).json({ error: "Je ne peux pas faire cette comparaison. Essayez avec d'autres produits." });
     }
     let data;
     try {
       data = clean(extractJson(msg), items.length);
     } catch {
-      return res.status(502).json({ error: "La réponse de l'IA était incomplète. Relance la comparaison." });
+      return res.status(502).json({ error: "La réponse de l'IA était incomplète. Relancez la comparaison." });
     }
     if (data.products.length < 2) {
-      return res.status(502).json({ error: "Je n'ai pas trouvé assez d'informations sur ces produits. Vérifie les noms et réessaie." });
+      return res.status(502).json({ error: "Je n'ai pas trouvé assez d'informations sur ces produits. Vérifiez les noms et réessayez." });
     }
     return res.status(200).json(data);
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) {
-      return res.status(429).json({ error: "Beaucoup de monde en ce moment. Réessaie dans une minute." });
+      return res.status(429).json({ error: "Beaucoup de monde en ce moment. Réessayez dans une minute." });
     }
     if (e instanceof Anthropic.AuthenticationError) {
       return res.status(503).json({ error: "La clé API configurée sur le site n'est pas valide." });
     }
     console.error("compare failed", e?.status, e?.message);
-    return res.status(500).json({ error: "La comparaison a échoué. Réessaie dans un instant." });
+    return res.status(500).json({ error: "La comparaison a échoué. Réessayez dans un instant." });
   }
 }

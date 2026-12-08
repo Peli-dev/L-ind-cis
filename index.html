@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'indécis</title>
-<meta name="description" content="Écris deux à quatre produits ou technologies : L'indécis cherche les caractéristiques, les tests d'experts et les avis clients, puis tranche.">
+<meta name="description" content="Comparez deux à quatre produits high-tech : caractéristiques, tests d'experts, avis clients et un verdict clair, avec les sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -12,74 +12,94 @@
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="/"><span class="mascot" data-mascot></span><span>L'indécis</span></a>
-  <div class="links"><a href="/" aria-current="page">Comparer</a><a href="/catalogues.html">Catalogues</a><a href="/#methode">Comment on note</a></div>
+  <a class="logo" href="/"><span class="mascot idle" data-mascot></span><span>L'indécis</span></a>
+  <div class="links"><a href="/" aria-current="page">Comparer</a><a href="/catalogues.html">Catalogues</a><a href="#methode">Notre méthode</a></div>
 </div></nav>
 
 <main class="wrap" id="comparer">
   <header class="hero">
     <div>
-      <h1>Que cherches-tu à comparer ?</h1>
-      <p class="sub">Quatorze onglets ouverts, trois cents avis lus, six vidéos de test, et tu hésites toujours entre deux casques ? Bienvenue, tu es chez toi.</p>
-      <p class="sub">Écris les produits (ou même des technologies) qui te font douter. Notre petit indécis lit les fiches techniques, les tests d'experts et les avis clients à ta place, puis il tranche. Lui, il n'hésite qu'avant.</p>
+      <h1>Le bon choix, sans y passer vos soirées.</h1>
+      <p class="sub">Vous hésitez entre deux télés depuis trois semaines et vos onglets se comptent par dizaines ? Notre petit indécis lit pour vous les fiches techniques, les tests des experts et les avis des acheteurs, puis il tranche. Lui, il n'hésite qu'avant.</p>
     </div>
-    <span class="mascot big idle" data-mascot></span>
+    <span class="mascot big idle" id="hero-m" data-mascot></span>
   </header>
 
-  <form class="search" id="form" autocomplete="off">
+  <form class="search" id="form" autocomplete="off" aria-label="Comparer des produits">
     <div class="slots" id="slots"></div>
-    <div class="slot wide"><span>Usage</span><input id="usage" maxlength="160" placeholder="Facultatif : pour quoi faire ? ex. jeux vidéo, salon lumineux, télétravail"></div>
+    <div class="slot wide"><span>Usage</span><input id="usage" maxlength="160" placeholder="Facultatif : pour quoi faire ? Jeux vidéo, salon très lumineux, télétravail…"></div>
     <div class="row">
       <button type="button" class="ghost" id="add">+ Ajouter un produit</button>
       <button type="submit" class="go" id="go">Comparer</button>
     </div>
   </form>
-  <div class="ideas" id="ideas"><span>Idées :</span></div>
+  <div class="ideas" id="ideas"><span>Exemples :</span></div>
 
   <div class="status" id="status" role="status"><span class="mascot think" data-mascot></span><div class="spin"></div><div id="stext"></div></div>
 
   <div id="result" hidden>
     <div class="ctrl">
-      <div class="field"><span class="lbl">Priorité</span><div class="seg" id="prio" role="group" aria-label="Priorité"></div></div>
+      <div class="field"><span class="lbl">Votre priorité</span><div class="seg" id="prio" role="group" aria-label="Priorité"></div></div>
     </div>
     <div class="ring-row" id="cards"></div>
     <div class="verdict" aria-live="polite">
       <h2>Le verdict de L'indécis</h2>
       <p id="vtext"></p>
-      <p class="note">Écrit par Claude à partir de recherches sur le web. Vérifie le prix chez le marchand avant d'acheter.</p>
+      <p class="note">Rédigé par notre IA à partir des sources listées plus bas. Les prix bougent vite : vérifiez-les chez le marchand avant d'acheter.</p>
     </div>
     <section id="detail">
       <h2 class="s">Le détail, ligne par ligne</h2>
       <div class="scroll"><table id="tbl"></table></div>
-      <p class="note">En vert : le meilleur de la ligne. Les avis et les tests sont résumés avec nos mots ; les sources sont juste en dessous.</p>
+      <p class="note">En vert : le meilleur de la ligne. Les tests et les avis sont résumés avec nos mots, jamais recopiés.</p>
     </section>
     <section>
-      <h2 class="s">Sources</h2>
+      <h2 class="s">Nos sources</h2>
       <ul class="srcs" id="srcs"></ul>
     </section>
   </div>
 
-  <section id="methode">
-    <h2 class="s">Comment on note</h2>
-    <div class="three">
-      <div><em>45 %</em><h3>Les tests des pros</h3><p>On lit les tests des magazines et labos spécialisés, on ramène leurs notes sur 10 et on en fait la moyenne. Chaque source est citée avec un lien.</p></div>
-      <div><em>35 %</em><h3>Les avis clients</h3><p>Note moyenne et nombre d'avis, plus ce qui revient le plus souvent, résumé avec nos propres mots.</p></div>
-      <div><em>20 %</em><h3>Le rapport qualité-prix</h3><p>Le moins cher du comparatif prend 10, les autres perdent des points à proportion. Ces pourcentages sont ceux du réglage équilibré ; ils changent selon ta priorité.</p></div>
+  <div class="trust" aria-label="Nos engagements">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Indépendant</b><p>Un marchand peut nous verser une commission sur une vente, jamais acheter une meilleure note.</p></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>Sources citées</b><p>Chaque comparatif liste les tests et les pages consultés. Vous pouvez tout vérifier.</p></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>Méthode publique</b><p>Le calcul du score est expliqué plus bas, au pourcentage près. Pas de boîte noire.</p></div></div>
+  </div>
+
+  <section id="comment">
+    <h2 class="s">Comment ça marche</h2>
+    <div class="steps">
+      <div><h3>Vous écrivez vos produits</h3><p>Deux à quatre modèles, ou même des technologies (OLED ou QLED ?). Ajoutez votre usage si vous voulez un conseil sur mesure.</p></div>
+      <div><h3>On fait le tour du web</h3><p>Fiches constructeur, tests de la presse spécialisée, avis d'acheteurs chez les grands marchands, prix du moment.</p></div>
+      <div><h3>Vous recevez le verdict</h3><p>Un tableau clair, un score sur 10 et un avis franc. Vous gardez la décision, nous gardons les migraines.</p></div>
     </div>
-    <p class="note">Envie de parcourir nos sélections ? Va voir les <a href="/catalogues.html">catalogues</a>.</p>
+  </section>
+
+  <section id="methode">
+    <h2 class="s">Notre méthode de notation</h2>
+    <p class="lead">Le score L'indécis combine trois éléments. Les pourcentages ci-dessous sont ceux du réglage « Équilibré » ; ils changent si vous privilégiez la performance ou votre budget.</p>
+    <div class="three">
+      <div><em>45 %</em><h3>Les tests des experts</h3><p>Les notes des magazines et laboratoires spécialisés, ramenées sur 10 puis moyennées.</p></div>
+      <div><em>35 %</em><h3>Les avis des acheteurs</h3><p>La note moyenne et le nombre d'avis chez les grands marchands, avec ce qui revient le plus souvent.</p></div>
+      <div><em>20 %</em><h3>Le rapport qualité-prix</h3><p>Le moins cher du comparatif obtient 10, les autres perdent des points à proportion de leur prix.</p></div>
+    </div>
   </section>
 </main>
+
 <footer><div class="wrap">
-  <span>L'indécis · prototype</span>
-  <span>Les liens marchands seront des liens d'affiliation, signalés comme tels.</span>
+  <div class="cols">
+    <div><div class="brand"><span class="mascot idle" data-mascot></span>L'indécis</div><p>Le comparateur qui hésite à votre place, pour que vous n'ayez plus à le faire.</p></div>
+    <div><h4>Comparer</h4><a href="/">Comparaison libre</a><a href="/catalogues.html">Catalogues</a></div>
+    <div><h4>Transparence</h4><a href="#methode">Notre méthode</a><a href="#comment">Comment ça marche</a></div>
+  </div>
+  <p class="legal">Certains liens vers les marchands pourront être des liens affiliés, signalés comme tels. Ils n'influencent jamais les notes. © 2026 L'indécis</p>
 </div></footer>
+
 <script src="/assets/mascot.js"></script>
 <script src="/assets/render.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const IDEAS=[['Sony WH-1000XM6','Bose QuietComfort Ultra'],['LG OLED55C5','Samsung QE55S90F','Sony Bravia 8 II'],['OLED','QLED','Mini-LED'],['MacBook Air M4','Dell XPS 13']];
-const MSG=['Je cherche les fiches techniques…','Je lis les tests des experts…','Je fais le tour des avis clients…','Je compare les prix…','Je rédige mon verdict…'];
+const MSG=['Je cherche les fiches techniques…','Je lis les tests des experts. Oui, tous.','Je fais le tour des avis des acheteurs…','Je compare les prix, votre portefeuille me remerciera…','Je pèse le pour et le contre. Surtout le contre…','Je rédige mon verdict…'];
 let n=2,data=null,prio='equilibre',tick;
 function slots(vals=[]){
   const cur=[...document.querySelectorAll('#slots input')].map(i=>i.value);
@@ -93,27 +113,28 @@ function show(){
   LI.sources($('srcs'),data.sources);
   if(!$('vtext').textContent)LI.verdict($('vtext'),data.verdict);
 }
+function thinking(on){$('hero-m').classList.toggle('think',on);$('hero-m').classList.toggle('idle',!on)}
 function status(text,err){const s=$('status');s.classList.add('on');s.classList.toggle('err',!!err);$('stext').textContent=text}
 async function compare(items,usage){
-  $('go').disabled=true;$('result').hidden=true;$('vtext').textContent='';
-  let i=0;status(MSG[0]);clearInterval(tick);tick=setInterval(()=>{i=Math.min(i+1,MSG.length-1);status(MSG[i])},9000);
+  $('go').disabled=true;$('result').hidden=true;$('vtext').textContent='';thinking(true);
+  let i=0;status(MSG[0]);clearInterval(tick);tick=setInterval(()=>{i=Math.min(i+1,MSG.length-1);status(MSG[i])},8000);
   try{
     const r=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,usage})});
     const j=await r.json().catch(()=>({error:'Réponse illisible du serveur.'}));
     if(!r.ok||j.error)throw new Error(j.error||'Erreur '+r.status);
     data=j;$('status').classList.remove('on');$('result').hidden=false;$('result').classList.remove('pop');void $('result').offsetWidth;$('result').classList.add('pop');show();
     $('result').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){status(e.message||'La comparaison a échoué. Réessaie dans un instant.',true)}
-  finally{clearInterval(tick);$('go').disabled=false}
+  }catch(e){status(e.message||'La comparaison a échoué. Réessayez dans un instant.',true)}
+  finally{clearInterval(tick);$('go').disabled=false;thinking(false)}
 }
 $('add').addEventListener('click',()=>{if(n<4){n++;slots();$('p'+(n-1)).focus()}});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const items=[...document.querySelectorAll('#slots input')].map(i=>i.value.trim()).filter(Boolean);
-  if(items.length<2){status('Écris au moins deux produits à comparer.',true);return}
+  if(items.length<2){status('Indiquez au moins deux produits à comparer.',true);return}
   compare(items,$('usage').value.trim());
 });
-$('ideas').insertAdjacentHTML('beforeend',IDEAS.map((g,k)=>`<button type="button" data-idea="${k}">${g.join(' vs ')}</button>`).join(''));
+$('ideas').insertAdjacentHTML('beforeend',IDEAS.map((g,k)=>`<button type="button" data-idea="${k}">${g.join(' ou ')}</button>`).join(''));
 $('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;const g=IDEAS[+b.dataset.idea];n=Math.max(2,g.length);slots(g);$('go').focus()});
 $('prio').addEventListener('click',e=>{const b=e.target.closest('[data-prio]');if(!b||!data)return;prio=b.dataset.prio;show()});
 slots();

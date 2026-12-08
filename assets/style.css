@@ -109,27 +109,28 @@ nav .links a[aria-current=page]{color:var(--ink)}
 .cat:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 .mascot{display:block;aspect-ratio:1}
 .mascot svg{width:100%;height:100%;overflow:hidden;display:block}
-.mascot .m-head{transform-origin:60px 80px;transform-box:view-box}
-.mascot .m-hand{transform-origin:86px 120px;transform-box:view-box}
-.mascot .m-eyes{transform-box:view-box}
-.mascot .m-q{opacity:0;transform-box:view-box}
-.mascot .m-brow{transform-origin:69px 42px;transform-box:view-box}
-.mascot.idle .m-head{animation:m-tilt 6s ease-in-out infinite}
-.mascot.idle .m-hand{animation:m-rub 6s ease-in-out infinite}
-.mascot.idle .m-eyes{animation:m-look 6s ease-in-out infinite}
-.mascot.think .m-head{animation:m-tilt2 2.4s ease-in-out infinite}
-.mascot.think .m-hand{animation:m-rub2 .8s ease-in-out infinite}
-.mascot.think .m-eyes{animation:m-look2 2.4s ease-in-out infinite}
-.mascot.think .m-brow{animation:m-brow 1.2s ease-in-out infinite}
-.mascot.think .m-q{animation:m-q 2.4s ease-in-out infinite}
-@keyframes m-tilt{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(-5deg)}}
-@keyframes m-rub{0%,60%,100%{transform:none}66%,78%{transform:rotate(-3deg) translateY(1.5px)}72%,84%{transform:rotate(1deg)}}
-@keyframes m-look{0%,60%,100%{transform:none}70%,85%{transform:translate(2px,-1.5px)}}
-@keyframes m-tilt2{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}}
-@keyframes m-rub2{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(2deg) translateY(-1px)}}
-@keyframes m-look2{0%,100%{transform:translate(-2px,-2px)}50%{transform:translate(2px,-2px)}}
-@keyframes m-brow{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes m-q{0%{opacity:0;transform:translateY(6px)}30%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.mascot .m-head,.mascot .m-fingers,.mascot .m-lid,.mascot .m-brow,.mascot .m-q,.mascot .m-eyes{transform-box:view-box}
+.mascot .m-head{transform-origin:60px 84px}
+.mascot .m-lid{transform-origin:60px 53px}
+.mascot .m-fingers{transform-origin:88px 40px}
+.mascot .m-brow{transform-origin:69px 44px}
+.mascot .m-scratch,.mascot .m-q{display:none}
+.mascot.idle .m-lid{animation:m-blink 5s infinite}
+.mascot.idle .m-head{animation:m-breathe 7s ease-in-out infinite}
+.mascot.think .m-chin{display:none}
+.mascot.think .m-scratch,.mascot.think .m-q{display:inline}
+.mascot.think .m-fingers{animation:m-scratch .35s ease-in-out infinite alternate}
+.mascot.think .m-head{animation:m-tilt 2.6s ease-in-out infinite}
+.mascot.think .m-eyes{animation:m-look 2.6s ease-in-out infinite}
+.mascot.think .m-brow{animation:m-brow 1.3s ease-in-out infinite}
+.mascot.think .m-q{animation:m-q 2.6s ease-in-out infinite}
+@keyframes m-blink{0%,94%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes m-breathe{0%,100%{transform:none}50%{transform:rotate(-1.5deg)}}
+@keyframes m-scratch{from{transform:rotate(-7deg) translateY(1px)}to{transform:rotate(5deg) translateY(-1px)}}
+@keyframes m-tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}
+@keyframes m-look{0%,100%{transform:translate(1px,-2px)}50%{transform:translate(2.5px,-2.5px)}}
+@keyframes m-brow{0%,100%{transform:none}50%{transform:translateY(-1.5px)}}
+@keyframes m-q{0%{opacity:0;transform:translateY(5px)}30%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-5px)}}
 .logo .mascot{width:34px;height:34px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:1px}
 .logo .mark{display:none}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,230px);gap:clamp(16px,4vw,48px);align-items:center;padding:clamp(28px,4vw,52px) 0 0}
@@ -143,3 +144,34 @@ nav .links a[aria-current=page]{color:var(--ink)}
 .status .mascot~.spin{display:none}
 .status.err .mascot *{animation:none!important}
 .slot.wide input{padding-left:76px}
+/* Finitions « confiance » */
+body{font-size:16px;line-height:1.6}
+h1{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.03em}
+.sub{color:#b4b8c2}
+.go{background:#e8604f;color:#fff;transition:background .15s}
+.go:hover{background:#f07060}
+.card.win{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,#e8604f,#eba54a) border-box}
+.search{box-shadow:0 1px 0 #ffffff08 inset,0 20px 40px -24px #000a}
+.ideas{gap:6px}
+.ideas span{margin-right:4px}
+.ideas button{border-radius:8px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 0}
+.trust>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.trust svg{width:24px;height:24px;color:var(--c2)}
+.trust b{display:block;font-weight:600;color:var(--ink);font-size:15px}
+.trust p{margin:2px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;counter-reset:st}
+.steps div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps div::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg3);color:var(--c2);font:600 14px "Inter Tight",Inter;margin-bottom:12px}
+.steps h3{margin:0 0 6px;font:600 16px Inter}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.lead{color:var(--mut);max-width:65ch;margin:-6px 0 18px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;width:100%}
+footer h4{margin:0 0 8px;color:var(--ink);font:600 14px Inter}
+footer p{margin:0;line-height:1.6}
+footer a{color:var(--mut);text-decoration:none;display:block;line-height:2}
+footer a:hover{color:var(--ink)}
+footer .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:600 16px "Inter Tight",Inter;margin-bottom:8px}
+footer .brand .mascot{width:30px;height:30px}
+footer .legal{width:100%;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.status.err .mascot .m-scratch,.status.err .mascot .m-q{display:none}.status.err .mascot .m-chin{display:inline}
