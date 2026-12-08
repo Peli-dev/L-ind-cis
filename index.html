@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'indécis</title>
-<meta name="description" content="Comparez deux à quatre produits high-tech : caractéristiques, tests d'experts, avis clients et un verdict clair, avec les sources.">
+<title>L'indécis · Comparer</title>
+<meta name="description" content="Comparez deux à quatre produits techniques : caractéristiques, tests d'experts, avis clients et un verdict clair.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -12,30 +12,32 @@
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="/"><span class="mascot idle" data-mascot></span><span>L'indécis</span></a>
-  <div class="links"><a href="/" aria-current="page">Comparer</a><a href="/catalogues.html">Catalogues</a><a href="#methode">Notre méthode</a></div>
+  <a class="logo" href="/"><span class="mascot" data-mascot></span><span>L'indécis</span></a>
+  <div class="links"><a href="/" aria-current="page">Comparer</a><a href="/catalogues.html">Catalogues</a><a href="/methode.html">Notre méthode</a></div>
 </div></nav>
 
 <main class="wrap" id="comparer">
-  <header class="hero">
-    <div>
-      <h1>Le bon choix, sans y passer vos soirées.</h1>
-      <p class="sub">Vous hésitez entre deux télés depuis trois semaines et vos onglets se comptent par dizaines ? Notre petit indécis lit pour vous les fiches techniques, les tests des experts et les avis des acheteurs, puis il tranche. Lui, il n'hésite qu'avant.</p>
-    </div>
-    <span class="mascot big idle" id="hero-m" data-mascot></span>
+  <header class="intro">
+    <h1>Que voulez-vous comparer ?</h1>
+    <p class="sub">Choisissez dans nos suggestions ou tapez n'importe quel produit. On s'occupe du reste, et surtout des hésitations.</p>
   </header>
 
   <form class="search" id="form" autocomplete="off" aria-label="Comparer des produits">
+    <div class="rayons" id="rayons" role="group" aria-label="Rayon"></div>
+    <div class="filters" id="filters" hidden>
+      <label>Trier par <select id="f-sort"><option value="score">Mieux notés</option><option value="prix">Prix croissant</option><option value="prixd">Prix décroissant</option></select></label>
+      <label>Marque <select id="f-brand"></select></label>
+      <label id="f-facet-l"><span id="f-facet-n">Type</span> <select id="f-facet"></select></label>
+    </div>
     <div class="slots" id="slots"></div>
-    <div class="slot wide"><span>Usage</span><input id="usage" maxlength="160" placeholder="Facultatif : pour quoi faire ? Jeux vidéo, salon très lumineux, télétravail…"></div>
+    <div class="slot wide"><span>Usage</span><input id="usage" maxlength="160" placeholder="Facultatif : pour quoi faire ? Jeux vidéo, salon très lumineux, grand jardin…"></div>
     <div class="row">
       <button type="button" class="ghost" id="add">+ Ajouter un produit</button>
       <button type="submit" class="go" id="go">Comparer</button>
     </div>
   </form>
-  <div class="ideas" id="ideas"><span>Exemples :</span></div>
 
-  <div class="status" id="status" role="status"><span class="mascot think" data-mascot></span><div class="spin"></div><div id="stext"></div></div>
+  <div class="status" id="status" role="status"><div class="spin"></div><div id="stext"></div></div>
 
   <div id="result" hidden>
     <div class="ctrl">
@@ -45,99 +47,141 @@
     <div class="verdict" aria-live="polite">
       <h2>Le verdict de L'indécis</h2>
       <p id="vtext"></p>
-      <p class="note">Rédigé par notre IA à partir des sources listées plus bas. Les prix bougent vite : vérifiez-les chez le marchand avant d'acheter.</p>
+      <p class="note" id="vnote"></p>
     </div>
     <section id="detail">
       <h2 class="s">Le détail, ligne par ligne</h2>
       <div class="scroll"><table id="tbl"></table></div>
       <p class="note">En vert : le meilleur de la ligne. Les tests et les avis sont résumés avec nos mots, jamais recopiés.</p>
     </section>
-    <section>
+    <section hidden>
       <h2 class="s">Nos sources</h2>
       <ul class="srcs" id="srcs"></ul>
     </section>
   </div>
-
-  <div class="trust" aria-label="Nos engagements">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Indépendant</b><p>Un marchand peut nous verser une commission sur une vente, jamais acheter une meilleure note.</p></div></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>Sources citées</b><p>Chaque comparatif liste les tests et les pages consultés. Vous pouvez tout vérifier.</p></div></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>Méthode publique</b><p>Le calcul du score est expliqué plus bas, au pourcentage près. Pas de boîte noire.</p></div></div>
-  </div>
-
-  <section id="comment">
-    <h2 class="s">Comment ça marche</h2>
-    <div class="steps">
-      <div><h3>Vous écrivez vos produits</h3><p>Deux à quatre modèles, ou même des technologies (OLED ou QLED ?). Ajoutez votre usage si vous voulez un conseil sur mesure.</p></div>
-      <div><h3>On fait le tour du web</h3><p>Fiches constructeur, tests de la presse spécialisée, avis d'acheteurs chez les grands marchands, prix du moment.</p></div>
-      <div><h3>Vous recevez le verdict</h3><p>Un tableau clair, un score sur 10 et un avis franc. Vous gardez la décision, nous gardons les migraines.</p></div>
-    </div>
-  </section>
-
-  <section id="methode">
-    <h2 class="s">Notre méthode de notation</h2>
-    <p class="lead">Le score L'indécis combine trois éléments. Les pourcentages ci-dessous sont ceux du réglage « Équilibré » ; ils changent si vous privilégiez la performance ou votre budget.</p>
-    <div class="three">
-      <div><em>45 %</em><h3>Les tests des experts</h3><p>Les notes des magazines et laboratoires spécialisés, ramenées sur 10 puis moyennées.</p></div>
-      <div><em>35 %</em><h3>Les avis des acheteurs</h3><p>La note moyenne et le nombre d'avis chez les grands marchands, avec ce qui revient le plus souvent.</p></div>
-      <div><em>20 %</em><h3>Le rapport qualité-prix</h3><p>Le moins cher du comparatif obtient 10, les autres perdent des points à proportion de leur prix.</p></div>
-    </div>
-  </section>
 </main>
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><div class="brand"><span class="mascot idle" data-mascot></span>L'indécis</div><p>Le comparateur qui hésite à votre place, pour que vous n'ayez plus à le faire.</p></div>
-    <div><h4>Comparer</h4><a href="/">Comparaison libre</a><a href="/catalogues.html">Catalogues</a></div>
-    <div><h4>Transparence</h4><a href="#methode">Notre méthode</a><a href="#comment">Comment ça marche</a></div>
+    <div><div class="brand"><span class="mascot" data-mascot></span>L'indécis</div><p>Le comparateur qui hésite à votre place, pour que vous n'ayez plus à le faire.</p></div>
+    <div><h4>Comparer</h4><a href="/">Comparaison</a><a href="/catalogues.html">Catalogues</a></div>
+    <div><h4>Transparence</h4><a href="/methode.html">Notre méthode</a><a href="/methode.html#engagements">Nos engagements</a></div>
   </div>
-  <p class="legal">Certains liens vers les marchands pourront être des liens affiliés, signalés comme tels. Ils n'influencent jamais les notes. © 2026 L'indécis</p>
+  <p class="legal">Certains liens vers les marchands pourront être des liens affiliés, signalés comme tels. Ils n'influencent jamais les notes. Les fiches du catalogue contiennent pour l'instant des données d'exemple. © 2026 L'indécis</p>
 </div></footer>
 
 <script src="/assets/mascot.js"></script>
+<script src="/assets/catalogue-data.js"></script>
 <script src="/assets/render.js"></script>
+<script src="/assets/compare-local.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id);
-const IDEAS=[['Sony WH-1000XM6','Bose QuietComfort Ultra'],['LG OLED55C5','Samsung QE55S90F','Sony Bravia 8 II'],['OLED','QLED','Mini-LED'],['MacBook Air M4','Dell XPS 13']];
+const $=id=>document.getElementById(id),D=LIC.D,esc=LI.esc;
 const MSG=['Je cherche les fiches techniques…','Je lis les tests des experts. Oui, tous.','Je fais le tour des avis des acheteurs…','Je compare les prix, votre portefeuille me remerciera…','Je pèse le pour et le contre. Surtout le contre…','Je rédige mon verdict…'];
-let n=2,data=null,prio='equilibre',tick;
-function slots(vals=[]){
+const PH=['ex. LG OLED55C5','ex. Samsung QE55S90F','Un troisième ? (facultatif)','Un quatrième ? (facultatif)'];
+const st={cat:null,brand:'',facet:'',sort:'score',n:2,refs:[],open:-1,data:null,prio:'equilibre'};
+let tick;
+
+function catOf(){return st.cat||st.refs.map(r=>r&&LIC.byRef(r)).find(Boolean)?.cat||null}
+function renderRayons(){
+  const c=catOf();
+  $('rayons').innerHTML=`<button type="button" data-cat="" aria-pressed="${!c}">Tous les rayons</button>`+Object.entries(D).map(([k,x])=>`<button type="button" data-cat="${k}" aria-pressed="${k===c}">${x.l}</button>`).join('');
+  $('filters').hidden=!c;
+  if(c){
+    $('f-brand').innerHTML='<option value="">Toutes</option>'+LIC.brands(c).map(b=>`<option${b===st.brand?' selected':''}>${esc(b)}</option>`).join('');
+    $('f-facet-n').textContent=D[c].facet[1];
+    $('f-facet').innerHTML='<option value="">Tous</option>'+LIC.facetValues(c).map(v=>`<option${v===st.facet?' selected':''}>${esc(v)}</option>`).join('');
+    $('f-sort').value=st.sort;
+  }
+}
+function renderSlots(){
   const cur=[...document.querySelectorAll('#slots input')].map(i=>i.value);
-  $('slots').innerHTML=Array.from({length:n},(_,i)=>`<div class="slot"><span>${i+1}</span><input id="p${i}" maxlength="120" placeholder="${['ex. Sony WH-1000XM6','ex. Bose QuietComfort Ultra','Un troisième ? (facultatif)','Un quatrième ? (facultatif)'][i]}" ${i<2?'required':''}></div>`).join('');
-  Array.from({length:n},(_,i)=>{$('p'+i).value=vals[i]??cur[i]??''});
-  $('add').hidden=n>=4;
+  $('slots').innerHTML=Array.from({length:st.n},(_,i)=>`<div class="slot combo" data-i="${i}"><span>${i+1}</span><input id="p${i}" maxlength="120" role="combobox" aria-expanded="false" aria-controls="lb${i}" placeholder="${PH[i]}"><button type="button" class="arrow" data-open="${i}" aria-label="Voir les suggestions">▾</button><ul class="lb" id="lb${i}" role="listbox" hidden></ul></div>`).join('');
+  cur.forEach((v,i)=>{if($('p'+i))$('p'+i).value=v});
+  $('add').hidden=st.n>=4;
 }
-function show(){
-  LI.score(data.products,prio);LI.prioButtons($('prio'),prio);
-  LI.cards($('cards'),data.products);LI.table($('tbl'),data.products,data.specs);
-  LI.sources($('srcs'),data.sources);
-  if(!$('vtext').textContent)LI.verdict($('vtext'),data.verdict);
+function openList(i){
+  closeList();const lb=$('lb'+i);if(!lb)return;st.open=i;
+  const c=catOf();
+  const items=LIC.suggest({text:st.refs[i]?'':$('p'+i).value,cat:c,brand:st.brand,facet:st.facet,sort:st.sort,exclude:st.refs.filter((r,k)=>r&&k!==i)});
+  const fk=c?D[c].facet[0]:null;
+  lb.innerHTML=(c?'':'<li class="lh">Un produit phare par rayon. Choisissez un rayon pour en voir plus.</li>')+(items.length?items.map(x=>`<li role="option" data-ref="${x.ref}"><b>${esc(x.n)}</b><small>${esc(c?x.v[fk]:D[x.cat].l)} · ${x.p.toLocaleString('fr-FR')} € · ${String(x.ex).replace('.',',')}/10</small></li>`).join(''):'<li class="lh">Aucun produit de notre catalogue ne correspond. Vous pouvez quand même lancer la comparaison.</li>');
+  lb.hidden=false;$('p'+i).setAttribute('aria-expanded','true');
 }
-function thinking(on){$('hero-m').classList.toggle('think',on);$('hero-m').classList.toggle('idle',!on)}
+function closeList(){document.querySelectorAll('.lb').forEach(l=>l.hidden=true);document.querySelectorAll('.combo input').forEach(x=>x.setAttribute('aria-expanded','false'));st.open=-1}
+function pick(i,ref){
+  const x=LIC.byRef(ref);st.refs[i]=ref;$('p'+i).value=x.n;
+  if(!st.cat){st.cat=x.cat;renderRayons()}
+  closeList();
+  const next=[...Array(st.n).keys()].find(k=>!$('p'+k).value.trim());
+  if(next!==undefined){$('p'+next).focus();openList(next)}else $('go').focus();
+}
 function status(text,err){const s=$('status');s.classList.add('on');s.classList.toggle('err',!!err);$('stext').textContent=text}
-async function compare(items,usage){
-  $('go').disabled=true;$('result').hidden=true;$('vtext').textContent='';thinking(true);
-  let i=0;status(MSG[0]);clearInterval(tick);tick=setInterval(()=>{i=Math.min(i+1,MSG.length-1);status(MSG[i])},8000);
-  try{
-    const r=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,usage})});
-    const j=await r.json().catch(()=>({error:'Réponse illisible du serveur.'}));
-    if(!r.ok||j.error)throw new Error(j.error||'Erreur '+r.status);
-    data=j;$('status').classList.remove('on');$('result').hidden=false;$('result').classList.remove('pop');void $('result').offsetWidth;$('result').classList.add('pop');show();
-    $('result').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){status(e.message||'La comparaison a échoué. Réessayez dans un instant.',true)}
-  finally{clearInterval(tick);$('go').disabled=false;thinking(false)}
+function show(){
+  const d=st.data;LI.score(d.products,st.prio);LI.prioButtons($('prio'),st.prio);
+  LI.cards($('cards'),d.products);LI.table($('tbl'),d.products,d.specs);LI.sources($('srcs'),d.sources);
+  LI.verdict($('vtext'),d.local?LIC.verdict(d,st.prio):d.verdict);
+  $('vnote').textContent=d.local?"Comparaison tirée de notre catalogue (données d'exemple pour l'instant).":"Rédigé par notre IA à partir des sources listées plus bas. Les prix bougent vite : vérifiez-les chez le marchand avant d'acheter.";
 }
-$('add').addEventListener('click',()=>{if(n<4){n++;slots();$('p'+(n-1)).focus()}});
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const items=[...document.querySelectorAll('#slots input')].map(i=>i.value.trim()).filter(Boolean);
-  if(items.length<2){status('Indiquez au moins deux produits à comparer.',true);return}
-  compare(items,$('usage').value.trim());
+function reveal(data){
+  st.data=data;$('status').classList.remove('on');$('result').hidden=false;
+  $('result').classList.remove('pop');void $('result').offsetWidth;$('result').classList.add('pop');show();
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function critText(){const c=catOf();const a=[];if(c&&st.facet)a.push(`${D[c].facet[1]} recherché : ${st.facet}`);if(st.brand)a.push(`marque préférée : ${st.brand}`);return a.join(' ; ')}
+async function compare(){
+  closeList();
+  const vals=[...document.querySelectorAll('#slots input')].map(i=>i.value.trim());
+  const filled=vals.map((v,i)=>({v,i})).filter(x=>x.v);
+  if(filled.length<2){status('Indiquez au moins deux produits à comparer. La flèche ▾ propose des idées.',true);return}
+  const refs=filled.map(({v,i})=>{const r=st.refs[i];if(r&&LIC.byRef(r).n===v)return r;const f=LIC.find(v);return f?f.ref:null});
+  if(refs.every(Boolean)){
+    const cats=[...new Set(refs.map(r=>r.split(':')[0]))];
+    if(cats.length>1){status(`On évite de comparer des pommes et des poires : ${cats.map(c=>D[c].l.toLowerCase()).join(' et ')}, ça ne se compare pas vraiment. Choisissez des produits du même rayon.`,true);return}
+    $('result').hidden=true;reveal(LIC.build(refs,{facet:st.facet,brand:st.brand}));return;
+  }
+  $('go').disabled=true;$('result').hidden=true;
+  let k=0;status(MSG[0]);clearInterval(tick);tick=setInterval(()=>{k=Math.min(k+1,MSG.length-1);status(MSG[k])},8000);
+  try{
+    const r=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:filled.map(x=>x.v),usage:$('usage').value.trim(),criteria:critText()})});
+    const j=await r.json().catch(()=>({error:'Réponse illisible du serveur.'}));
+    if(r.status===503){
+      const miss=filled.find((x,n)=>!refs[n]);
+      status(`« ${miss.v} » n'est pas encore dans notre catalogue, et la recherche en ligne arrive très bientôt. En attendant, choisissez un produit dans la liste.`,true);
+      openList(miss.i);return;
+    }
+    if(!r.ok||j.error)throw new Error(j.error||'Erreur '+r.status);
+    reveal(j);
+  }catch(e){status(e.message||'La comparaison a échoué. Réessayez dans un instant.',true)}
+  finally{clearInterval(tick);$('go').disabled=false}
+}
+
+$('rayons').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;st.cat=b.dataset.cat||null;st.brand='';st.facet='';
+  st.refs=st.refs.map(r=>r&&st.cat&&LIC.byRef(r).cat!==st.cat?null:r);if(!st.cat)st.refs=[];
+  document.querySelectorAll('#slots input').forEach((x,i)=>{if(!st.refs[i])x.value=''});renderRayons();openList(0)});
+$('filters').addEventListener('change',()=>{st.sort=$('f-sort').value;st.brand=$('f-brand').value;st.facet=$('f-facet').value;const i=st.open>=0?st.open:Math.max(0,[...Array(st.n).keys()].find(k=>!$('p'+k).value.trim())??0);openList(i)});
+$('slots').addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){const i=+o.dataset.open;if(st.open===i)closeList();else{openList(i);$('p'+i).focus()}return}
+  const li=e.target.closest('[data-ref]');if(li){pick(+li.closest('.combo').dataset.i,li.dataset.ref)}
 });
-$('ideas').insertAdjacentHTML('beforeend',IDEAS.map((g,k)=>`<button type="button" data-idea="${k}">${g.join(' ou ')}</button>`).join(''));
-$('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-idea]');if(!b)return;const g=IDEAS[+b.dataset.idea];n=Math.max(2,g.length);slots(g);$('go').focus()});
-$('prio').addEventListener('click',e=>{const b=e.target.closest('[data-prio]');if(!b||!data)return;prio=b.dataset.prio;show()});
-slots();
+$('slots').addEventListener('input',e=>{const i=+e.target.closest('.combo').dataset.i;st.refs[i]=null;openList(i)});
+$('slots').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT'){const i=+e.target.closest('.combo').dataset.i;if(!e.target.value)openList(i)}});
+$('slots').addEventListener('keydown',e=>{
+  const c=e.target.closest('.combo');if(!c||e.target.tagName!=='INPUT')return;const i=+c.dataset.i,lb=$('lb'+i);
+  const opts=[...lb.querySelectorAll('[data-ref]')],cur=opts.findIndex(o=>o.classList.contains('hi'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(lb.hidden){openList(i);return}const n=(cur+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;opts.forEach(o=>o.classList.remove('hi'));opts[n]?.classList.add('hi');opts[n]?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&!lb.hidden&&cur>=0){e.preventDefault();pick(i,opts[cur].dataset.ref)}
+  else if(e.key==='Escape')closeList();
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.combo'))closeList()});
+$('add').addEventListener('click',()=>{if(st.n<4){st.n++;renderSlots();$('p'+(st.n-1)).focus();openList(st.n-1)}});
+$('form').addEventListener('submit',e=>{e.preventDefault();compare()});
+$('prio').addEventListener('click',e=>{const b=e.target.closest('[data-prio]');if(!b||!st.data)return;st.prio=b.dataset.prio;show()});
+
+renderRayons();renderSlots();
+/* Arrivée depuis le catalogue : /?p=tv:0,tv:3 */
+const q=new URLSearchParams(location.search).get('p');
+if(q){const refs=q.split(',').filter(r=>LIC.byRef(r)).slice(0,4);if(refs.length>=2){st.n=Math.max(2,refs.length);renderSlots();refs.forEach((r,i)=>{st.refs[i]=r;$('p'+i).value=LIC.byRef(r).n});st.cat=LIC.byRef(refs[0]).cat;renderRayons();compare()}}
 }
 </script>
 </body>

@@ -18,7 +18,8 @@ Règles :
 - N'invente aucun chiffre. Si tu ne trouves pas une valeur, mets null.
 - Les caractéristiques comparées doivent être celles qui comptent vraiment pour ce type de produit (5 à 9 lignes), avec des valeurs courtes.
 - Pour comparer des technologies (ex. OLED vs QLED), les « produits » sont les technologies : prix, notes et avis peuvent être null, et les lignes décrivent leurs différences.
-- Tiens compte de l'usage indiqué s'il y en a un.
+- Tiens compte de l'usage et des critères indiqués s'il y en a. Si un produit ne correspond pas à un critère (par exemple l'utilisateur cherche un clavier magnétique et un des produits est mécanique), dis-le clairement dès le début du verdict, explique ce que ça change, puis compare quand même sur le reste (performances, poids, prix, usage).
+- Ne compare que des produits techniques comparables entre eux. Si les produits n'ont rien à voir (une télé et une tondeuse), dis-le avec humour dans le verdict et compare ce qui peut l'être.
 
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour ni balises Markdown, de cette forme :
 {
@@ -137,11 +138,13 @@ export default async function handler(req, res) {
     .filter(Boolean)
     .slice(0, 4);
   const usage = str(body.usage, 160);
+  const criteria = str(body.criteria, 200);
   if (items.length < 2) return res.status(400).json({ error: "Indiquez au moins deux produits à comparer." });
 
   const ask1 =
     `Compare : ${items.map((x, i) => `${i + 1}. ${x}`).join(" ; ")}.` +
     (usage ? `\nUsage prévu : ${usage}.` : "") +
+    (criteria ? `\nCritères de l'utilisateur : ${criteria}.` : "") +
     `\nDonne exactement ${items.length} entrées dans "products", dans cet ordre.`;
 
   const client = new Anthropic();
