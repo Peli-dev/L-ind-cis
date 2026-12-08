@@ -37,7 +37,7 @@ function joke(d){return d<40?"de quoi s'offrir une bonne pizza":d<150?"de quoi s
 /* Construit un résultat au même format que l'API à partir de produits du catalogue. */
 function build(refs,crit={}){
   const items=refs.map(byRef);const cat=items[0].cat,C=D[cat];
-  const products=items.map(x=>({name:x.n,price:x.p,priceNote:'prix indicatif',expert:x.ex,rating:x.cl,reviews:x.nb,pros:x.plus,cons:x.moins,quip:x.q+'.',s:x.s,q:x.q,v:x.v,b:x.b}));
+  const products=items.map(x=>({name:x.n,price:x.p,priceNote:'prix indicatif',expert:x.ex,rating:x.cl,reviews:x.nb,pros:x.plus,cons:x.moins,quip:x.q+'.',s:x.s,q:x.q,v:x.v,b:x.b,_cat:x.cat}));
   const specs=C.specs.map(([k,lab,u='',d])=>{
     const vals=items.map(x=>x.v[k]);let best=[];
     const nums=vals.every(v=>typeof v==='number');

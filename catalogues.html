@@ -22,7 +22,7 @@
     <p class="sub">Parcourez nos rayons, filtrez, puis cochez deux à quatre produits pour les comparer.</p>
   </header>
   <div class="cats" id="cats" role="group" aria-label="Rayons"></div>
-  <div class="bar" id="bar">
+  <div class="fbar" id="bar">
     <label>Trier par <select id="f-sort"><option value="score">Mieux notés</option><option value="prix">Prix croissant</option><option value="prixd">Prix décroissant</option></select></label>
     <label>Marque <select id="f-brand"></select></label>
     <label><span id="f-facet-n">Type</span> <select id="f-facet"></select></label>
@@ -42,6 +42,7 @@
 
 <script src="/assets/mascot.js"></script>
 <script src="/assets/catalogue-data.js"></script>
+<script src="/assets/illus.js"></script>
 <script src="/assets/render.js"></script>
 <script src="/assets/compare-local.js"></script>
 <script>
@@ -58,7 +59,7 @@ function render(){
   const C=D[st.cat],fk=C.facet[0];
   let list=LIC.ALL.filter(x=>x.cat===st.cat&&(!st.brand||x.b===st.brand)&&(!st.facet||x.v[fk]===st.facet));
   const s={score:(a,b)=>b.ex+b.cl*2-(a.ex+a.cl*2),prix:(a,b)=>a.p-b.p,prixd:(a,b)=>b.p-a.p}[st.sort];list.sort(s);
-  $('plist').innerHTML=list.length?list.map(x=>{const on=st.sel.includes(x.ref);return `<article class="prod${on?' on':''}"><h3>${esc(x.n)}</h3><div class="meta">${esc(x.b)} · experts ${String(x.ex).replace('.',',')}/10 · acheteurs ${String(x.cl).replace('.',',')}/5</div><div class="tags">${C.specs.slice(0,4).map(([k,l,u=''])=>`<span>${esc(l)} : ${esc(typeof x.v[k]==='number'?x.v[k].toLocaleString('fr-FR')+u:x.v[k]+(u==='"'?u:''))}</span>`).join('')}</div><p class="meta" style="margin:0">${esc(x.q[0].toUpperCase()+x.q.slice(1))}.</p><div class="foot"><b>${x.p.toLocaleString('fr-FR')} €</b><button type="button" data-ref="${x.ref}" aria-pressed="${on}">${on?'Ajouté ✓':'Ajouter au comparatif'}</button></div></article>`}).join(''):'<div class="empty">Aucun produit ne correspond à ces filtres.</div>';
+  $('plist').innerHTML=list.length?list.map(x=>{const on=st.sel.includes(x.ref);return `<article class="prod${on?' on':''}"><div class="ill">${LIIllus.svg(st.cat,x)}</div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.b)} · experts ${String(x.ex).replace('.',',')}/10 · acheteurs ${String(x.cl).replace('.',',')}/5</div><div class="tags">${C.specs.slice(0,4).map(([k,l,u=''])=>`<span>${esc(l)} : ${esc(typeof x.v[k]==='number'?x.v[k].toLocaleString('fr-FR')+u:x.v[k]+(u==='"'?u:''))}</span>`).join('')}</div><p class="meta" style="margin:0">${esc(x.q[0].toUpperCase()+x.q.slice(1))}.</p><div class="foot"><b>${x.p.toLocaleString('fr-FR')} €</b><button type="button" data-ref="${x.ref}" aria-pressed="${on}">${on?'Ajouté ✓':'Ajouter au comparatif'}</button></div></article>`}).join(''):'<div class="empty">Aucun produit ne correspond à ces filtres.</div>';
   const n=st.sel.length;$('tray').hidden=!n;
   $('tray-t').textContent=n<2?`${n} produit choisi. Ajoutez-en au moins un autre.`:`${n} produits choisis.`;
   $('tray-go').href='/?p='+st.sel.join(',');$('tray-go').setAttribute('aria-disabled',n<2);

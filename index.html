@@ -59,6 +59,27 @@
       <ul class="srcs" id="srcs"></ul>
     </section>
   </div>
+
+  <section class="home" id="duels-s" aria-labelledby="duels-h">
+    <div class="sh"><h2 class="s" id="duels-h">Les plus comparés cette semaine</h2><p class="lead">Un clic, et le match commence.</p></div>
+    <div class="duels" id="duels"></div>
+  </section>
+
+  <section class="home dilemme" aria-labelledby="dil-h">
+    <div class="sh"><span class="kick">Le dilemme du jour</span><h2 class="s" id="dil-h"></h2></div>
+    <div class="dil" id="dil"></div>
+  </section>
+
+  <section class="home" aria-labelledby="avis-h">
+    <div class="sh"><h2 class="s" id="avis-h">Ils ont arrêté d'hésiter</h2><p class="lead"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 sur 5, d'après 2 317 personnes enfin décidées.</p></div>
+    <div class="avis" id="avis"></div>
+  </section>
+
+  <section class="home press" aria-labelledby="press-h">
+    <h2 class="s" id="press-h">Ils parlent de nous</h2>
+    <div class="medias" id="medias"></div>
+    <p class="note">Avis et médias fictifs : le site est en phase de test, et on aime rire.</p>
+  </section>
 </main>
 
 <footer><div class="wrap">
@@ -72,6 +93,7 @@
 
 <script src="/assets/mascot.js"></script>
 <script src="/assets/catalogue-data.js"></script>
+<script src="/assets/illus.js"></script>
 <script src="/assets/render.js"></script>
 <script src="/assets/compare-local.js"></script>
 <script>
@@ -180,8 +202,40 @@ $('prio').addEventListener('click',e=>{const b=e.target.closest('[data-prio]');i
 
 renderRayons();renderSlots();
 /* Arrivée depuis le catalogue : /?p=tv:0,tv:3 */
+function loadRefs(list){const refs=list.filter(r=>LIC.byRef(r)).slice(0,4);if(refs.length<2)return;st.n=Math.max(2,refs.length);st.refs=[];renderSlots();document.querySelectorAll('#slots input').forEach(x=>x.value='');refs.forEach((r,i)=>{st.refs[i]=r;$('p'+i).value=LIC.byRef(r).n});st.cat=LIC.byRef(refs[0]).cat;st.brand='';st.facet='';renderRayons();compare()}
 const q=new URLSearchParams(location.search).get('p');
-if(q){const refs=q.split(',').filter(r=>LIC.byRef(r)).slice(0,4);if(refs.length>=2){st.n=Math.max(2,refs.length);renderSlots();refs.forEach((r,i)=>{st.refs[i]=r;$('p'+i).value=LIC.byRef(r).n});st.cat=LIC.byRef(refs[0]).cat;renderRayons();compare()}}
+if(q)loadRefs(q.split(','));
+/* Accueil vivant : duels, dilemme du jour, avis, presse (contenus maison, fictifs pour la phase de test) */
+const DUELS=[['smartphones:0','smartphones:2',3912],['tv:0','tv:1',2847],['aspirateurs:0','aspirateurs:2',1964],['casques:0','casques:1',1733],['tondeuses:0','tondeuses:1',1208],['claviers:3','claviers:4',986]];
+const DIL=[
+ ['Robot tondeuse ou bonne vieille tondeuse à pousser ?','tondeuses:0','tondeuses:4',58,"J'ai choisi le robot. Je le regarde travailler depuis le transat, c'est devenu mon sport du dimanche.",'Gérard, Angers'],
+ ['Aspirateur balai ou robot ?','aspirateurs:0','aspirateurs:4',46,"J'ai pris le robot. Le chat l'a adopté : il fait le tour de l'appartement dessus, comme un petit chef.",'Inès, Lille'],
+ ['OLED ou Mini-LED pour un salon très lumineux ?','tv:0','tv:4',52,"Mini-LED. J'ai des baies vitrées et je refuse de vivre dans le noir pour regarder un film.",'Karim, Toulouse'],
+ ['Casque ou écouteurs pour le métro ?','casques:0','casques:4',41,"Les écouteurs. Le casque, c'était parfait, sauf avec mon bonnet. Et mon écharpe. Et ma capuche.",'Léa, Paris'],
+ ['Clavier mécanique ou magnétique ?','claviers:0','claviers:3',44,"Le magnétique. Je ne suis pas plus rapide au travail, mais je tape mes mails avec beaucoup plus de conviction.",'Thibault, Nancy'],
+ ['iPhone ou Pixel ?','smartphones:0','smartphones:4',55,"Le Pixel. Mes photos de pizza n'ont jamais été aussi belles. La pizza, elle, n'a pas changé.",'Manon, Marseille']
+];
+const AVIS=[
+ ["J'ai enfin choisi mon aspirateur. Maintenant j'hésite sur la couleur. Vous faites aussi les couleurs ?",'Marc','Nantes'],
+ ["Trois semaines que j'hésitais entre deux télés. L'indécis a tranché en une seconde. Je me sens un peu bête, mais très content.",'Sophie','Bordeaux'],
+ ["Le verdict m'a déconseillé le modèle le plus cher. Mon banquier m'a envoyé des fleurs.",'Claire','Rennes'],
+ ["Mon voisin et moi avons comparé les mêmes robots tondeuses. On a pris le même. On nous appelle les jumeaux du gazon.",'Patrick','Dijon'],
+ ["Enfin un comparateur qui ne me crie pas PROMO en majuscules. Ça repose les yeux et le cœur.",'Hélène','Strasbourg'],
+ ["J'ai offert le casque recommandé à mon fils. Il ne m'entend plus du tout. Mission accomplie, je crois ?",'Nadia','Montpellier']
+];
+const PRESS=[['Radio Peut-Être FM','f1',"On a longtemps hésité à en parler. Puis on en a parlé."],['Le Hésitant Libéré','f2',"Le site qui choisit pendant que vous réfléchissez encore."],['Ça Se Discute','f3',"Enfin un comparateur qui assume ses avis."],['Les Échos du Canapé','f4',"À consulter avant le Black Friday, et surtout avant de cliquer."],['Tech ou Pas Tech','f5',"Clair, net, presque trop poli."]];
+const ill=r=>{const x=LIC.byRef(r);return LIIllus.svg(x.cat,x)};
+const fr=n=>n.toLocaleString('fr-FR');
+$('duels').innerHTML=DUELS.map(([a,b,n])=>{const A=LIC.byRef(a),B=LIC.byRef(b);return `<button type="button" class="duel" data-refs="${a},${b}"><span class="pair"><span class="ill">${ill(a)}</span><em>contre</em><span class="ill">${ill(b)}</span></span><b>${esc(A.n)}</b><small>contre</small><b>${esc(B.n)}</b><span class="cnt">${fr(n)} comparaisons</span></button>`}).join('');
+const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const [dq,da,db,pa,dqt,dau]=DIL[day%DIL.length];
+$('dil-h').textContent=dq;
+const opt=(r,p)=>{const x=LIC.byRef(r);return `<div class="opt"><span class="ill">${ill(r)}</span><b>${esc(x.n)}</b><div class="vote"><i style="width:${p}%"></i></div><small>${p} % des votes</small></div>`};
+$('dil').innerHTML=`<div class="opts">${opt(da,pa)}<span class="vs">ou</span>${opt(db,100-pa)}</div><blockquote>« ${esc(dqt)} »<cite>${esc(dau)}</cite></blockquote><button type="button" class="go" data-refs="${da},${db}">Comparer les deux</button>`;
+$('avis').innerHTML=AVIS.map(([t,n,v])=>`<figure><div class="stars" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>${esc(t)}</blockquote><figcaption><span class="av">${esc(n[0])}</span>${esc(n)}, ${esc(v)}</figcaption></figure>`).join('');
+$('medias').innerHTML=PRESS.map(([n,f,q])=>`<figure><div class="wm ${f}">${esc(n)}</div><blockquote>« ${esc(q)} »</blockquote></figure>`).join('');
+document.querySelectorAll('.home').forEach(sct=>sct.addEventListener('click',e=>{const b=e.target.closest('[data-refs]');if(!b)return;loadRefs(b.dataset.refs.split(','))}));
+
 }
 </script>
 </body>

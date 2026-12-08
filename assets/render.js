@@ -33,6 +33,7 @@ function cards(el,list){
     const price=num(x.price)?`${fr(x.price)} € <small>${esc(x.priceNote||'prix indicatif')}</small>`:'<small>prix non trouvé</small>';
     return `<article class="card${win?' win':''}" style="animation-delay:${k*70}ms">
     ${win?'<span class="crown">Recommandé</span>':''}
+    ${window.LIIllus&&LIIllus.svg(x._cat,x)?`<div class="ill">${LIIllus.svg(x._cat,x)}</div>`:''}
     <h3>${esc(x.name)}</h3>
     <div class="price">${price}</div>
     <div class="ring" data-p="${(x.sc??0)*10}"><div><span><strong>${x.sc===null?'–':x.sc.toFixed(1).replace('.',',')}</strong><br>sur 10</span></div></div>
