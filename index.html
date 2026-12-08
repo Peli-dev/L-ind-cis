@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'indécis</title>
+<meta name="claude:search" content="Prototype de L'indécis, un site de comparatif de produits high-tech. On choisit de deux à quatre casques, télévisions ou claviers et on obtient côte à côte les caractéristiques, les notes d'experts, les avis clients, un score et un verdict tranché. Fond gris graphite épuré, accents corail et ambre discrets sur les scores, style guide d'achat professionnel. Ressemble à un comparateur de produits façon magazine de tests consommateurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and precise: a trusted buyer's guide, with a frank verdict
+   IDEA a consumer-test results sheet: contenders side by side, one score each, the verdict signed below
+   PICTURE the row of product cards with thin score rings, the recommended one outlined
+   COLOUR neutral graphite grey #1e2024, panels #272a2f, coral-to-amber gradient only on scores, logo and recommended card, muted blue support, soft green for "meilleur"
+   TYPE Inter Tight 600 (display) + Inter (text)
+   LAYOUT laptop: title + controls on top, cards in a row, verdict full width, table; phone: stacked cards 1 col */
+:root{color-scheme:dark;--bg:#1e2024;--bg2:#272a2f;--bg3:#30333a;--line:#363a41;--ink:#eceef2;--mut:#9ca1ab;--c1:#ec6a60;--c2:#eba54a;--cy:#7ea6d8;--li:#7fcf96;--grad:linear-gradient(90deg,var(--c1),var(--c2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;flex-wrap:wrap}
+.logo{font:600 19px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--grad);display:grid;place-items:center;color:#1e2024;font:700 15px "Inter Tight",sans-serif}
+nav .links{margin-left:auto;display:flex;gap:24px;font-size:14px;color:var(--mut)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--ink)}
+header{padding:clamp(32px,5vw,60px) 0 8px}
+h1{font:600 clamp(32px,4.6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--mut);max-width:60ch;margin:0;font-size:17px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:28px 0 16px}
+.field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{font:500 14px Inter;color:var(--mut);background:none;border:0;border-radius:7px;padding:9px 14px;min-height:40px;cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--bg3);color:var(--ink)}
+.seg button:focus-visible,.chip:focus-visible,.buy a:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.lbl{font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{font:500 14px Inter;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.chip:hover{color:var(--ink);border-color:#4a4f58}
+.chip[aria-pressed=true]{color:var(--ink);border-color:#5a606b;background:var(--bg2)}
+.chip[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c1);margin-right:8px;vertical-align:1px}
+.chip.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.hint{font-size:13px;color:var(--mut);margin:0 0 24px}
+.ring-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;animation:rise .4s both}
+.card.win{border-color:transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--grad) border-box}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.crown{font:600 12px Inter;color:var(--c1);margin-bottom:-8px}
+.card h3{margin:0;font:600 17px/1.3 "Inter Tight",Inter,sans-serif}
+.price{font:600 18px "Inter Tight",Inter;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font:400 13px Inter;color:var(--mut)}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+.ring{--p:0;width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c1),var(--c2) calc(var(--p)*1%),var(--line) 0);transition:--p 1s cubic-bezier(.2,.8,.2,1);align-self:center}
+.ring>div{width:102px;aspect-ratio:1;border-radius:50%;background:var(--bg2);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring strong{font:600 30px "Inter Tight",Inter;letter-spacing:-.02em}.ring span{font-size:12px;color:var(--mut)}
+.minis{display:grid;gap:8px;font-size:13px;color:var(--mut)}
+.mini{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .9s .15s}
+.mini b{text-align:right;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.quip{font-size:14px;color:var(--mut);margin:0;padding-top:12px;border-top:1px solid var(--line)}
+.verdict{margin:16px 0 0;padding:24px clamp(18px,3vw,32px);border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.verdict h2{font:600 15px Inter;color:var(--mut);margin:0 0 8px}
+#vtext{margin:0;font-size:18px;line-height:1.6;max-width:85ch;min-height:4.8em;transition:opacity .4s}
+#vtext.fade{opacity:0}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+section{padding:clamp(40px,6vw,72px) 0 0}
+h2.s{font:600 clamp(24px,3vw,30px)/1.1 "Inter Tight",Inter;margin:0 0 16px;letter-spacing:-.02em}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 14px Inter;background:var(--bg3)}
+tbody th{font-weight:500;color:var(--mut);width:11em}
+tr:last-child>*{border-bottom:0}
+td.best{color:var(--li);font-weight:500}
+td ul{margin:0;padding-left:1.1em}
+.buy{display:flex;flex-wrap:wrap;gap:6px}
+.buy a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:5px 9px;white-space:nowrap;color:var(--mut)}
+.buy a:hover{border-color:var(--mut);color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.three div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.three h3{margin:0 0 6px;font:600 16px Inter}
+.three p{margin:0;color:var(--mut);font-size:15px}
+.three em{font:600 28px "Inter Tight",Inter;font-style:normal;display:block;margin-bottom:8px;letter-spacing:-.02em}
+.three div:nth-child(1) em{color:var(--c1)}.three div:nth-child(2) em{color:var(--c2)}.three div:nth-child(3) em{color:var(--cy)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:600px){nav .links{display:none}.ring{width:100px}.ring>div{width:90px}.ring strong{font-size:26px}#vtext{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#comparer"><span class="mark">i</span><span>L'indécis</span></a>
+  <div class="links"><a href="#comparer">Comparer</a><a href="#detail">Le détail</a><a href="#methode">Comment on note</a></div>
+</div></nav>
+
+<main class="wrap" id="comparer">
+  <header>
+    <h1>Comparer, puis décider.</h1>
+    <p class="sub">Choisis deux à quatre produits. On rassemble les caractéristiques, les notes des testeurs et l'avis des acheteurs, puis on te dit franchement lequel prendre.</p>
+  </header>
+
+  <div class="ctrl">
+    <div class="field"><span class="lbl">Catégorie</span><div class="seg" id="cats" role="group" aria-label="Catégorie"></div></div>
+    <div class="field"><span class="lbl">Priorité</span><div class="seg" id="prio" role="group" aria-label="Priorité"></div></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Produits à comparer"></div>
+  <p class="hint" id="hint">Deux minimum, quatre maximum.</p>
+
+  <div class="ring-row" id="cards"></div>
+
+  <div class="verdict" aria-live="polite">
+    <h2>Le verdict de L'indécis</h2>
+    <p id="vtext"></p>
+    <p class="note">Dans cette maquette, le verdict est assemblé à partir des données. Sur le vrai site, c'est Claude qui l'écrira.</p>
+  </div>
+
+  <section id="detail">
+    <h2 class="s">Le détail, ligne par ligne</h2>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p class="note">En vert : le meilleur de la ligne. Prix, notes et avis sont des exemples inventés pour la maquette ; les caractéristiques sont approximatives.</p>
+  </section>
+
+  <section id="methode">
+    <h2 class="s">Comment on note</h2>
+    <div class="three">
+      <div><em>45 %</em><h3>Les tests des pros</h3><p>On lit les tests des magazines et labos spécialisés, on ramène leurs notes sur 10 et on en fait la moyenne. Chaque source est citée avec un lien.</p></div>
+      <div><em>35 %</em><h3>Les avis clients</h3><p>Note moyenne et nombre d'avis, plus ce qui revient le plus souvent, résumé avec nos propres mots.</p></div>
+      <div><em>20 %</em><h3>Le rapport qualité-prix</h3><p>Le moins cher du comparatif prend 10, les autres perdent des points à proportion. Les pourcentages indiqués sont ceux du réglage équilibré ; ils changent selon ta priorité.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>L'indécis · prototype · données d'exemple</span>
+  <span>Les liens marchands seront des liens d'affiliation, signalés comme tels.</span>
+</div></footer>
+
+<script>
+{
+const D={
+ casques:{l:'Casques',specs:[['bat','Autonomie',' h',1],['poids','Poids',' g',-1],['anc','Réduction de bruit'],['codec','Codec Bluetooth'],['multi','Multipoint']],items:[
+  {n:'Sony WH-1000XM6',s:'le Sony',p:399,ex:8.9,cl:4.5,nb:1840,v:{bat:30,poids:254,anc:'Excellente',codec:'LDAC',multi:'Oui'},plus:['Réduction de bruit au top','Appli très complète','Micros clairs en appel'],moins:['Prix de lancement salé','Arceau serré au début'],q:"c'est le premier de la classe qui ne rate jamais un contrôle"},
+  {n:'Bose QuietComfort Ultra',s:'le Bose',p:449,ex:8.8,cl:4.4,nb:1320,v:{bat:24,poids:250,anc:'Excellente',codec:'aptX Adaptive',multi:'Oui'},plus:['Silence quasi total en transport','Confort longue durée'],moins:['Autonomie juste correcte','Le son immersif vide la batterie'],q:"c'est le roi du silence, point"},
+  {n:'Sennheiser Momentum 4',s:'le Sennheiser',p:249,ex:8.6,cl:4.4,nb:960,v:{bat:60,poids:293,anc:'Très bonne',codec:'aptX Adaptive',multi:'Oui'},plus:['Autonomie énorme','Son riche et chaleureux'],moins:['Réduction de bruit un cran en dessous','Design discret, voire fade'],q:"c'est le marathonien, tu oublies où est le chargeur"},
+  {n:'Apple AirPods Max',s:'les AirPods Max',p:579,ex:8.2,cl:4.3,nb:2210,v:{bat:20,poids:385,anc:'Très bonne',codec:'AAC',multi:'Bascule entre appareils Apple'},plus:['Finition superbe','Parfait avec un iPhone'],moins:['Lourd sur la tête','Étui qui ne protège pas grand-chose'],q:"c'est un bijou, mais un bijou qui pèse sur la tête et le portefeuille"}]},
+ tv:{l:'TV 55"',specs:[['dalle','Dalle'],['hz','Fréquence max',' Hz',1],['hdmi','Ports HDMI 2.1','',1],['dv','Dolby Vision'],['hdrp','HDR10+']],items:[
+  {n:'LG OLED55C5',s:'la LG C5',p:1290,ex:8.9,cl:4.6,nb:870,v:{dalle:'OLED',hz:144,hdmi:4,dv:'Oui',hdrp:'Non'},plus:['Image superbe pour le prix','4 HDMI 2.1, parfait pour consoles'],moins:['Luminosité limitée en pièce très claire'],q:"c'est la valeur sûre que tout le monde recommande, et pour une fois tout le monde a raison"},
+  {n:'Samsung QE55S90F',s:'la Samsung S90F',p:1190,ex:8.7,cl:4.5,nb:640,v:{dalle:'OLED',hz:144,hdmi:4,dv:'Non',hdrp:'Oui'},plus:['Couleurs éclatantes','Souvent en promo'],moins:['Pas de Dolby Vision','Interface chargée de pubs'],q:"c'est la bonne affaire OLED, si tu peux vivre sans Dolby Vision"},
+  {n:'Sony Bravia 8 II',s:'la Sony Bravia 8 II',p:1790,ex:9.1,cl:4.6,nb:310,v:{dalle:'QD-OLED',hz:120,hdmi:2,dv:'Oui',hdrp:'Non'},plus:['Le meilleur traitement d\'image','Mouvements très naturels'],moins:['Seulement 2 HDMI 2.1','La plus chère du lot'],q:"c'est le cinéphile exigeant : la plus belle image, le plus gros ticket"},
+  {n:'TCL 55C805',s:'la TCL',p:649,ex:7.9,cl:4.3,nb:1150,v:{dalle:'Mini-LED',hz:144,hdmi:2,dv:'Oui',hdrp:'Oui'},plus:['Très lumineuse','Prix imbattable'],moins:['Noirs moins profonds qu\'un OLED','Halos autour des sous-titres'],q:"c'est la maligne : beaucoup de lumière pour pas cher, un peu moins de finesse"}]},
+ claviers:{l:'Claviers',specs:[['fmt','Format'],['co','Connexion'],['sw','Switchs'],['hs','Switchs remplaçables']],items:[
+  {n:'Keychron Q1 Pro',s:'le Keychron',p:199,ex:8.6,cl:4.5,nb:720,v:{fmt:'75 %',co:'Sans fil + filaire',sw:'Mécaniques',hs:'Oui'},plus:['Châssis alu très solide','Frappe douce et feutrée'],moins:['Lourd, pas fait pour voyager'],q:"c'est le clavier d'amateur éclairé : lourd, solide, un plaisir à taper"},
+  {n:'Logitech MX Mechanical',s:'le Logitech',p:169,ex:8.2,cl:4.4,nb:2900,v:{fmt:'Complet',co:'Sans fil',sw:'Mécaniques plats',hs:'Non'},plus:['Bascule entre 3 ordis','Pavé numérique'],moins:['Pas pensé pour le jeu','Switchs non remplaçables'],q:"c'est le collègue de bureau parfait, pas celui qu'on invite à la soirée gaming"},
+  {n:'Razer BlackWidow V4 75%',s:'le Razer',p:189,ex:8.0,cl:4.3,nb:540,v:{fmt:'75 %',co:'Filaire',sw:'Mécaniques',hs:'Oui'},plus:['Molette multifonction','RGB très réussi'],moins:['Logiciel envahissant'],q:"c'est le gamer RGB assumé, avec une molette qui fait plaisir"},
+  {n:'Wooting 80HE',s:'le Wooting',p:209,ex:9.0,cl:4.7,nb:410,v:{fmt:'80 %',co:'Filaire',sw:'Magnétiques réglables',hs:'Oui'},plus:['Réactivité record en jeu','Course des touches réglable'],moins:['Filaire uniquement','Overkill pour la bureautique'],q:"c'est la Formule 1 : imbattable en jeu, un peu trop pour écrire des mails"}]}
+};
+const P={equilibre:['Équilibré',.45,.35,.2],perf:['La performance',.65,.3,.05],budget:['Mon budget',.3,.25,.45]};
+const st={cat:'casques',prio:'equilibre',sel:{casques:[0,1],tv:[0,1,3],claviers:[0,3]}};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('fr-FR');
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const shops=[['Fnac','https://www.fnac.com/SearchResult/ResultList.aspx?Search='],['Darty','https://www.darty.com/nav/recherche?text='],['Boulanger','https://www.boulanger.com/resultats?tr='],['Amazon','https://www.amazon.fr/s?k=']];
+let typer;
+
+function scored(){
+  const c=D[st.cat],w=P[st.prio];
+  const list=st.sel[st.cat].map(i=>({...c.items[i],i}));
+  const minP=Math.min(...list.map(x=>x.p));
+  list.forEach(x=>{x.val=minP/x.p*10;x.sc=Math.round((x.ex*w[1]+x.cl*2*w[2]+x.val*w[3])*10)/10});
+  return list;
+}
+
+function renderCtrl(){
+  $('cats').innerHTML=Object.entries(D).map(([k,c])=>`<button data-cat="${k}" aria-pressed="${k===st.cat}">${c.l}</button>`).join('');
+  $('prio').innerHTML=Object.entries(P).map(([k,p])=>`<button data-prio="${k}" aria-pressed="${k===st.prio}">${p[0]}</button>`).join('');
+  const sel=st.sel[st.cat];
+  $('chips').innerHTML=D[st.cat].items.map((x,i)=>`<button class="chip" id="chip-${st.cat}-${i}" data-i="${i}" aria-pressed="${sel.includes(i)}">${x.n}</button>`).join('');
+}
+
+function renderCards(list){
+  const top=Math.max(...list.map(x=>x.sc));
+  $('cards').innerHTML=list.map((x,k)=>`<article class="card${x.sc===top?' win':''}" style="animation-delay:${k*70}ms">
+    ${x.sc===top?'<span class="crown">Recommandé</span>':''}
+    <h3>${x.n}</h3>
+    <div class="price">${fmt(x.p)} € <small>prix indicatif</small></div>
+    <div class="ring" data-p="${x.sc*10}"><div><span><strong>${x.sc.toFixed(1)}</strong><br>sur 10</span></div></div>
+    <div class="minis">
+      ${mini('Experts',x.ex,10,'var(--c1)')}
+      ${mini('Acheteurs',x.cl,5,'var(--c2)')}
+      ${mini('Prix',Math.round(x.val*10)/10,10,'var(--cy)')}
+    </div>
+    <p class="quip">${fmt(x.nb)} avis clients · ${cap(x.q)}.</p>
+  </article>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll('.ring').forEach(r=>r.style.setProperty('--p',r.dataset.p));
+    document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  }));
+}
+function mini(l,v,max,col){return `<div class="mini"><span>${l}</span><div class="bar"><i data-w="${v/max*100}" style="background:${col}"></i></div><b>${String(v).replace('.',',')}</b></div>`}
+
+function renderTable(list){
+  const c=D[st.cat];
+  const best=(vals,dir)=>{const m=dir>0?Math.max(...vals):Math.min(...vals);return vals.map(v=>v===m&&vals.some(o=>o!==m))};
+  const row=(label,cells,flags=[])=>`<tr><th scope="row">${label}</th>${cells.map((t,i)=>`<td${flags[i]?' class="best"':''}>${t}</td>`).join('')}</tr>`;
+  let h=`<thead><tr><th></th>${list.map(x=>`<th scope="col">${x.n}</th>`).join('')}</tr></thead><tbody>`;
+  h+=row('Prix indicatif',list.map(x=>fmt(x.p)+' €'),best(list.map(x=>x.p),-1));
+  c.specs.forEach(([k,l,u,d])=>{
+    const vals=list.map(x=>x.v[k]);
+    const flags=d?best(vals,d):vals.map(v=>v==='Oui'&&vals.includes('Non'));
+    h+=row(l,vals.map(v=>typeof v==='number'?fmt(v)+(u||''):v),flags);
+  });
+  h+=row('Note des experts',list.map(x=>String(x.ex).replace('.',',')+' / 10'),best(list.map(x=>x.ex),1));
+  h+=row('Avis clients',list.map(x=>`${String(x.cl).replace('.',',')} / 5 <span style="color:var(--mut)">(${fmt(x.nb)})</span>`),best(list.map(x=>x.cl),1));
+  h+=row('On aime',list.map(x=>'<ul>'+x.plus.map(t=>`<li>${t}</li>`).join('')+'</ul>'));
+  h+=row('On aime moins',list.map(x=>'<ul>'+x.moins.map(t=>`<li>${t}</li>`).join('')+'</ul>'));
+  h+=row('Où l\'acheter',list.map(x=>'<div class="buy">'+shops.map(([s,u])=>`<a href="${u+encodeURIComponent(x.n)}" target="_blank" rel="noopener">${s}</a>`).join('')+'</div>'));
+  $('tbl').innerHTML=h+'</tbody>';
+}
+
+function verdict(list){
+  const s=[...list].sort((a,b)=>b.sc-a.sc),w=s[0],r=s[1];
+  const gap=Math.round((w.sc-r.sc)*10)/10;
+  const cheap=[...list].sort((a,b)=>a.p-b.p)[0];
+  let t=gap<.3?`Franchement, entre ${w.s} et ${r.s}, c'est du coude à coude : ${String(gap).replace('.',',')} point d'écart. `:`${cap(w.s)} l'emporte avec ${String(w.sc).replace('.',',')} sur 10. `;
+  t+=`En gros, ${w.s}, ${w.q}. Et ${r.s} ? ${cap(r.q)}. `;
+  const nums=D[st.cat].specs.filter(x=>x[3]);
+  let bestSpec=null,ratio=1.25;
+  nums.forEach(([k,l,u,d])=>{const v=list.map(x=>x.v[k]),hi=Math.max(...v),lo=Math.min(...v);if(hi/lo>ratio){ratio=hi/lo;bestSpec=[k,l,u,d]}});
+  if(bestSpec){const [k,l,u,d]=bestSpec;const o=[...list].sort((a,b)=>(b.v[k]-a.v[k])*d);t+=`Le détail qui compte : ${o[0].s} affiche ${fmt(o[0].v[k])}${u} côté ${l.toLowerCase()}, contre ${fmt(o.at(-1).v[k])}${u} pour ${o.at(-1).s}. `}
+  if(s.length>2){const last=s.at(-1);t+=`${cap(last.s)} ferme la marche ici, ${last.p>cheap.p*1.3?'surtout parce qu\'il faut payer cher pour ce qu\'on obtient':'malgré un prix plutôt doux'}. `}
+  t+=cheap===w?`Et en plus c'est le moins cher : là, pas besoin d'hésiter, ce qui est rare ici.`:`Mon conseil : si ton budget suit, prends ${w.s}. Si chaque euro compte, ${cheap.s} te fait économiser ${fmt(w.p-cheap.p)} € sans gros regret.`;
+  return t;
+}
+function type(text){
+  const el=$('vtext');clearTimeout(typer);el.classList.add('fade');
+  typer=setTimeout(()=>{el.textContent=text;el.classList.remove('fade')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:180);
+}
+function render(){renderCtrl();const l=scored();renderCards(l);renderTable(l);type(verdict(l))}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cat){st.cat=b.dataset.cat;render()}
+  else if(b.dataset.prio){st.prio=b.dataset.prio;render()}
+  else if(b.dataset.i!==undefined){
+    const i=+b.dataset.i,sel=st.sel[st.cat],k=sel.indexOf(i);
+    if(k>=0){if(sel.length<=2){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('hint').textContent='Il faut au moins deux produits.';return}sel.splice(k,1)}
+    else{if(sel.length>=4){b.classList.add('shake');$('hint').textContent='Quatre produits maximum.';return}sel.push(i);sel.sort()}
+    $('hint').textContent='Deux minimum, quatre maximum.';render();$('chip-'+st.cat+'-'+i)?.focus();
+  }
+});
+render();
+}
+</script>
+</body>
+</html>
