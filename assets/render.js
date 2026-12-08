@@ -35,7 +35,7 @@ function cards(el,list){
     ${win?'<span class="crown">Recommandé</span>':''}
     <h3>${esc(x.name)}</h3>
     <div class="price">${price}</div>
-    <div class="ring" data-p="${(x.sc??0)*10}"><div><span><strong>${x.sc===null?'–':x.sc.toFixed(1)}</strong><br>sur 10</span></div></div>
+    <div class="ring" data-p="${(x.sc??0)*10}"><div><span><strong>${x.sc===null?'–':x.sc.toFixed(1).replace('.',',')}</strong><br>sur 10</span></div></div>
     <div class="minis">${mini('Experts',num(x.expert),10,'var(--c1)')}${mini('Acheteurs',num(x.rating),5,'var(--c2)')}${mini('Prix',x.val,10,'var(--cy)')}</div>
     <p class="quip">${num(x.reviews)?fr(x.reviews)+' avis clients · ':''}${esc(x.quip?x.quip[0].toUpperCase()+x.quip.slice(1):'')}</p>
   </article>`}).join('');

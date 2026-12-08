@@ -7,23 +7,28 @@
 <meta name="description" content="Écris deux à quatre produits ou technologies : L'indécis cherche les caractéristiques, les tests d'experts et les avis clients, puis tranche.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="/"><span class="mark">i</span><span>L'indécis</span></a>
+  <a class="logo" href="/"><span class="mascot" data-mascot></span><span>L'indécis</span></a>
   <div class="links"><a href="/" aria-current="page">Comparer</a><a href="/catalogues.html">Catalogues</a><a href="/#methode">Comment on note</a></div>
 </div></nav>
 
 <main class="wrap" id="comparer">
-  <header>
-    <h1>Que cherches-tu à comparer ?</h1>
-    <p class="sub">Écris deux à quatre produits, ou même des technologies. L'indécis va chercher les caractéristiques, les tests des experts et l'avis des acheteurs, puis te dit franchement lequel prendre.</p>
+  <header class="hero">
+    <div>
+      <h1>Que cherches-tu à comparer ?</h1>
+      <p class="sub">Quatorze onglets ouverts, trois cents avis lus, six vidéos de test, et tu hésites toujours entre deux casques ? Bienvenue, tu es chez toi.</p>
+      <p class="sub">Écris les produits (ou même des technologies) qui te font douter. Notre petit indécis lit les fiches techniques, les tests d'experts et les avis clients à ta place, puis il tranche. Lui, il n'hésite qu'avant.</p>
+    </div>
+    <span class="mascot big idle" data-mascot></span>
   </header>
 
   <form class="search" id="form" autocomplete="off">
     <div class="slots" id="slots"></div>
-    <div class="slot"><span>Usage</span><input id="usage" maxlength="160" placeholder="Facultatif : pour quoi faire ? ex. jeux vidéo, salon lumineux, télétravail"></div>
+    <div class="slot wide"><span>Usage</span><input id="usage" maxlength="160" placeholder="Facultatif : pour quoi faire ? ex. jeux vidéo, salon lumineux, télétravail"></div>
     <div class="row">
       <button type="button" class="ghost" id="add">+ Ajouter un produit</button>
       <button type="submit" class="go" id="go">Comparer</button>
@@ -31,7 +36,7 @@
   </form>
   <div class="ideas" id="ideas"><span>Idées :</span></div>
 
-  <div class="status" id="status" role="status"><div class="spin"></div><div id="stext"></div></div>
+  <div class="status" id="status" role="status"><span class="mascot think" data-mascot></span><div class="spin"></div><div id="stext"></div></div>
 
   <div id="result" hidden>
     <div class="ctrl">
@@ -68,6 +73,7 @@
   <span>L'indécis · prototype</span>
   <span>Les liens marchands seront des liens d'affiliation, signalés comme tels.</span>
 </div></footer>
+<script src="/assets/mascot.js"></script>
 <script src="/assets/render.js"></script>
 <script>
 {
@@ -95,7 +101,7 @@ async function compare(items,usage){
     const r=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,usage})});
     const j=await r.json().catch(()=>({error:'Réponse illisible du serveur.'}));
     if(!r.ok||j.error)throw new Error(j.error||'Erreur '+r.status);
-    data=j;$('status').classList.remove('on');$('result').hidden=false;show();
+    data=j;$('status').classList.remove('on');$('result').hidden=false;$('result').classList.remove('pop');void $('result').offsetWidth;$('result').classList.add('pop');show();
     $('result').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){status(e.message||'La comparaison a échoué. Réessaie dans un instant.',true)}
   finally{clearInterval(tick);$('go').disabled=false}
